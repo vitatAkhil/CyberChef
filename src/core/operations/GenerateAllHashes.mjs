@@ -165,7 +165,7 @@ class GenerateAllHashes extends Operation {
      * @returns {string}
      */
     formatDigest(digest, length, includeNames, name) {
-        if (length !== "All" && (digest.length * 4) !== parseInt(length, 10))
+        if (length !== "All" && (digest.length * 4) !== Number.parseInt(length, 10))
             return "";
 
         if (!includeNames)
