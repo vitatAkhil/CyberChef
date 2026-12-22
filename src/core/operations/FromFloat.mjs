@@ -68,7 +68,7 @@ class FromFloat extends Operation {
 
         const output = new Array(floats.length*byteSize);
         for (let i = 0; i < floats.length; i++) {
-            ieee754.write(output, parseFloat(floats[i]), i*byteSize, isLE, mLen, byteSize);
+            ieee754.write(output, Number.parseFloat(floats[i]), i*byteSize, isLE, mLen, byteSize);
         }
         return output;
     }
