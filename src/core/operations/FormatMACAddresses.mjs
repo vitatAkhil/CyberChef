@@ -84,7 +84,7 @@ class FormatMACAddresses extends Operation {
             let macIPv6 = cleanMac.slice(0, 6) + "fffe" + cleanMac.slice(6);
 
             macIPv6 = macIPv6.replace(/(.{4}(?=.))/g, "$1:");
-            let bite = parseInt(macIPv6.slice(0, 2), 16) ^ 2;
+            let bite = Number.parseInt(macIPv6.slice(0, 2), 16) ^ 2;
             bite = bite.toString(16).padStart(2, "0");
             macIPv6 = bite + macIPv6.slice(2);
 
