@@ -48,7 +48,7 @@
     "@codemirror/search": "^6.7.3",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.4",
-    "@puppeteer/browsers": "3.3.2",
+    "@puppeteer/browsers": "^3.3.3",
     "autoprefixer": "^10.7.1",
     "babel-loader": "^10.1.1",
     "babel-plugin-polyfill-corejs3": "^1.0.0",
