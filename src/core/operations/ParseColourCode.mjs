@@ -38,9 +38,9 @@ class ParseColourCode extends Operation {
         // Read in the input
         if ((m = input.match(/#([a-f0-9]{2})([a-f0-9]{2})([a-f0-9]{2})/i))) {
             // Hex - #d9edf7
-            r = parseInt(m[1], 16);
-            g = parseInt(m[2], 16);
-            b = parseInt(m[3], 16);
+            r = Number.parseInt(m[1], 16);
+            g = Number.parseInt(m[2], 16);
+            b = Number.parseInt(m[3], 16);
         } else if ((m = input.match(/rgba?\((\d{1,3}(?:\.\d+)?),\s?(\d{1,3}(?:\.\d+)?),\s?(\d{1,3}(?:\.\d+)?)(?:,\s?(\d(?:\.\d+)?))?\)/i))) {
             // RGB or RGBA - rgb(217,237,247) or rgba(217,237,247,1)
             r = parseFloat(m[1]);
