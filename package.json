@@ -42,7 +42,7 @@
     "@babel/eslint-parser": "^8.1.8",
     "@babel/plugin-transform-runtime": "^8.1.6",
     "@babel/preset-env": "^8.1.5",
-    "@babel/runtime": "^8.1.5",
+    "@babel/runtime": "^8.1.8",
     "@codemirror/commands": "^6.11.2",
     "@codemirror/language": "^6.13.1",
     "@codemirror/search": "^6.7.3",
