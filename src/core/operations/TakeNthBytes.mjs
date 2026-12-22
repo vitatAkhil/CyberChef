@@ -53,10 +53,10 @@ class TakeNthBytes extends Operation {
         const start = args[1];
         const eachLine = args[2];
 
-        if (parseInt(n, 10) !== n || n <= 0) {
+        if (Number.parseInt(n, 10) !== n || n <= 0) {
             throw new OperationError("'Take every' must be a positive integer.");
         }
-        if (parseInt(start, 10) !== start || start < 0) {
+        if (Number.parseInt(start, 10) !== start || start < 0) {
             throw new OperationError("'Starting at' must be a positive or zero integer.");
         }
 
