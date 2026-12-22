@@ -128,7 +128,7 @@ class MIMEDecoding extends Operation {
         } else if (parsedCharset.length === 2 && charset === "us-ascii") {
             return cptable.utils.decode(20127, encodedText);
         } else if (parsedCharset.length === 3 && parsedCharset[0] === "iso" && parsedCharset[1] === "8859") {
-            const isoCharset = parseInt(parsedCharset[2], 10);
+            const isoCharset = Number.parseInt(parsedCharset[2], 10);
             if (isoCharset >= 1 && isoCharset <= 16) {
                 return cptable.utils.decode(28590 + isoCharset, encodedText);
             }
