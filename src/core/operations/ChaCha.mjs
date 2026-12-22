@@ -150,7 +150,7 @@ class ChaCha extends Operation {
     run(input, args) {
         const key = Utils.convertToByteArray(args[0].string, args[0].option),
             nonceType = args[1].option,
-            rounds = parseInt(args[3], 10),
+            rounds = Number.parseInt(args[3], 10),
             inputType = args[4],
             outputType = args[5];
 
@@ -162,7 +162,7 @@ ChaCha uses a key of 16 or 32 bytes (128 or 256 bits).`);
 
         let counter, nonce, counterLength;
         if (nonceType === "Integer") {
-            nonce = Utils.intToByteArray(parseInt(args[1].string, 10), 12, "little");
+            nonce = Utils.intToByteArray(Number.parseInt(args[1].string, 10), 12, "little");
             counterLength = 4;
         } else {
             nonce = Utils.convertToByteArray(args[1].string, args[1].option);
