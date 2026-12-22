@@ -43,15 +43,15 @@ class ParseColourCode extends Operation {
             b = Number.parseInt(m[3], 16);
         } else if ((m = input.match(/rgba?\((\d{1,3}(?:\.\d+)?),\s?(\d{1,3}(?:\.\d+)?),\s?(\d{1,3}(?:\.\d+)?)(?:,\s?(\d(?:\.\d+)?))?\)/i))) {
             // RGB or RGBA - rgb(217,237,247) or rgba(217,237,247,1)
-            r = parseFloat(m[1]);
-            g = parseFloat(m[2]);
-            b = parseFloat(m[3]);
-            a = m[4] ? parseFloat(m[4]) : 1;
+            r = Number.parseFloat(m[1]);
+            g = Number.parseFloat(m[2]);
+            b = Number.parseFloat(m[3]);
+            a = m[4] ? Number.parseFloat(m[4]) : 1;
         } else if ((m = input.match(/hsla?\((\d{1,3}(?:\.\d+)?),\s?(\d{1,3}(?:\.\d+)?)%,\s?(\d{1,3}(?:\.\d+)?)%(?:,\s?(\d(?:\.\d+)?))?\)/i))) {
             // HSL or HSLA - hsl(200, 65%, 91%) or hsla(200, 65%, 91%, 1)
-            const h_ = parseFloat(m[1]) / 360,
-                s_ = parseFloat(m[2]) / 100,
-                l_ = parseFloat(m[3]) / 100,
+            const h_ = Number.parseFloat(m[1]) / 360,
+                s_ = Number.parseFloat(m[2]) / 100,
+                l_ = Number.parseFloat(m[3]) / 100,
                 rgb_ = ParseColourCode._hslToRgb(h_, s_, l_);
 
             r = rgb_[0];
@@ -60,10 +60,10 @@ class ParseColourCode extends Operation {
             a = m[4] ? parseFloat(m[4]) : 1;
         } else if ((m = input.match(/cmyk\((\d(?:\.\d+)?),\s?(\d(?:\.\d+)?),\s?(\d(?:\.\d+)?),\s?(\d(?:\.\d+)?)\)/i))) {
             // CMYK - cmyk(0.12, 0.04, 0.00, 0.03)
-            const c_ = parseFloat(m[1]),
-                m_ = parseFloat(m[2]),
-                y_ = parseFloat(m[3]),
-                k_ = parseFloat(m[4]);
+            const c_ = Number.parseFloat(m[1]),
+                m_ = Number.parseFloat(m[2]),
+                y_ = Number.parseFloat(m[3]),
+                k_ = Number.parseFloat(m[4]);
 
             r = Math.round(255 * (1 - c_) * (1 - k_));
             g = Math.round(255 * (1 - m_) * (1 - k_));
