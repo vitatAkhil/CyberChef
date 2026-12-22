@@ -46,7 +46,7 @@ class Streebog extends Operation {
         const algorithm = {
             version: 2012,
             mode: "HASH",
-            length: parseInt(length, 10)
+            length: Number.parseInt(length, 10)
         };
 
         try {
