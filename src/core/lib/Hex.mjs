@@ -114,7 +114,7 @@ export function fromHex(data, delim="Auto", byteLen=2) {
     const output = [];
     for (let i = 0; i < data.length; i++) {
         for (let j = 0; j < data[i].length; j += byteLen) {
-            output.push(parseInt(data[i].substr(j, byteLen), 16));
+            output.push(Number.parseInt(data[i].substr(j, byteLen), 16));
         }
     }
     return output;
