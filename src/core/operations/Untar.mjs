@@ -54,8 +54,8 @@ class Untar extends Operation {
                 fileMode: stream.readString(8),
                 ownerUID: stream.readString(8),
                 ownerGID: stream.readString(8),
-                size: parseInt(stream.readString(12), 8), // Octal
-                lastModTime: new Date(1000 * parseInt(stream.readString(12), 8)), // Octal
+                size: Number.parseInt(stream.readString(12), 8), // Octal
+                lastModTime: new Date(1000 * Number.parseInt(stream.readString(12), 8)), // Octal
                 checksum: stream.readString(8),
                 type: stream.readString(1),
                 linkedFileName: stream.readString(100),
