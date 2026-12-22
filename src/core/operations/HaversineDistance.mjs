@@ -39,10 +39,10 @@ class HaversineDistance extends Operation {
             throw new OperationError("Input must in the format lat1, lng1, lat2, lng2");
         }
 
-        const lat1 = parseFloat(values[1]);
-        const lng1 = parseFloat(values[3]);
-        const lat2 = parseFloat(values[5]);
-        const lng2 = parseFloat(values[7]);
+        const lat1 = Number.parseFloat(values[1]);
+        const lng1 = Number.parseFloat(values[3]);
+        const lat2 = Number.parseFloat(values[5]);
+        const lng2 = Number.parseFloat(values[7]);
 
         const TO_RAD = Math.PI / 180;
         const dLat = (lat2-lat1) * TO_RAD;
