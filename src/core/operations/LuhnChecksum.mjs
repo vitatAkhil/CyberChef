@@ -44,7 +44,7 @@ class LuhnChecksum extends Operation {
         let even = false;
         return inputStr.split("").reverse().reduce((acc, elem) => {
             // Convert element to an integer based on the provided radix.
-            let temp = parseInt(elem, radix);
+            let temp = Number.parseInt(elem, radix);
 
             // If element is not a valid number in the given radix.
             if (isNaN(temp)) {
