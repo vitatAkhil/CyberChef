@@ -212,7 +212,7 @@ function ensureHexIsPositiveInTwosComplement(hex) {
     }
 
     // prepend 00 if most significant bit is 1 (sign bit)
-    if (hex.length >=2 && (parseInt(hex.substring(0, 2), 16) & 128)) {
+    if (hex.length >=2 && (Number.parseInt(hex.substring(0, 2), 16) & 128)) {
         hex = "00" + hex;
     }
 
