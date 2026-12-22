@@ -31,7 +31,7 @@ export function fromDecimal(data, delim="Auto") {
 
     const output = [];
     for (let i = 0; i < byteStr.length; i++) {
-        output[i] = parseInt(byteStr[i], 10);
+        output[i] = Number.parseInt(byteStr[i], 10);
     }
     return output;
 }
