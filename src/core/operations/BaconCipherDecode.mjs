@@ -139,7 +139,7 @@ class BaconCipherDecode extends Operation {
         let output = "";
         for (let i = 0; i < inputArray.length; i++) {
             const code = inputArray[i];
-            const number = parseInt(code, 2);
+            const number = Number.parseInt(code, 2);
             output += number < alphabetObject.alphabet.length ? alphabetObject.alphabet[number] : "?";
         }
         return output;
