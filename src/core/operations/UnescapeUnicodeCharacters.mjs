@@ -67,7 +67,7 @@ class UnescapeUnicodeCharacters extends Operation {
             output += input.slice(i, m.index);
 
             // Add match
-            output += Utils.chr(parseInt(m[1], 16));
+            output += Utils.chr(Number.parseInt(m[1], 16));
 
             i = regex.lastIndex;
         }
