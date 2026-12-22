@@ -61,9 +61,9 @@ class ROT8000 extends Operation {
         for (const key in validCodePoints) {
             if (Object.prototype.hasOwnProperty.call(validCodePoints, key)) {
                 if (validCodePoints[key] === true)
-                    hiddenBlocks.push({ start: startBlock, end: parseInt(key, 10) - 1 });
+                    hiddenBlocks.push({ start: startBlock, end: Number.parseInt(key, 10) - 1 });
                 else
-                    startBlock = parseInt(key, 10);
+                    startBlock = Number.parseInt(key, 10);
             }
         }
         const validIntList = []; // list of all valid chars
