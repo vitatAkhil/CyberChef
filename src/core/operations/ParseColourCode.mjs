@@ -57,7 +57,7 @@ class ParseColourCode extends Operation {
             r = rgb_[0];
             g = rgb_[1];
             b = rgb_[2];
-            a = m[4] ? parseFloat(m[4]) : 1;
+            a = m[4] ? Number.parseFloat(m[4]) : 1;
         } else if ((m = input.match(/cmyk\((\d(?:\.\d+)?),\s?(\d(?:\.\d+)?),\s?(\d(?:\.\d+)?),\s?(\d(?:\.\d+)?)\)/i))) {
             // CMYK - cmyk(0.12, 0.04, 0.00, 0.03)
             const c_ = Number.parseFloat(m[1]),
