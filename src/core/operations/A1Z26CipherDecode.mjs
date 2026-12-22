@@ -85,7 +85,7 @@ class A1Z26CipherDecode extends Operation {
             if (bites[i] < 1 || bites[i] > 26) {
                 throw new OperationError("Error: all numbers must be between 1 and 26.");
             }
-            latin1 += Utils.chr(parseInt(bites[i], 10) + 96);
+            latin1 += Utils.chr(Number.parseInt(bites[i], 10) + 96);
         }
         return latin1;
     }
