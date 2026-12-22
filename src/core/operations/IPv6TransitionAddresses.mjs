@@ -56,7 +56,7 @@ class IPv6TransitionAddresses extends Operation {
 	 * Function to convert Hex to Int
 	 */
         function intify(hex) {
-            return parseInt(hex, 16);
+            return Number.parseInt(hex, 16);
         }
 
         /**
