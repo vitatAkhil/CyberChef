@@ -58,11 +58,11 @@ class FromHTMLEntity extends Operation {
             } else if (!bite && m[1][0] === "#" && m[1].length > 1 && /^#\d{1,6}$/.test(m[1])) {
                 // Numeric entity (e.g. &#10;)
                 const num = m[1].slice(1, m[1].length);
-                output += Utils.chr(parseInt(num, 10));
+                output += Utils.chr(Number.parseInt(num, 10));
             } else if (!bite && m[1][0] === "#" && m[1].length > 3 && /^#x[\dA-F]{2,8}$/i.test(m[1])) {
                 // Hex entity (e.g. &#x3A;)
                 const hex = m[1].slice(2, m[1].length);
-                output += Utils.chr(parseInt(hex, 16));
+                output += Utils.chr(Number.parseInt(hex, 16));
             } else {
                 // Not a valid entity, print as normal
                 for (; i < regex.lastIndex;)
