@@ -65,7 +65,7 @@ class ChangeIPFormat extends Operation {
                 case "Dotted Decimal":
                     octets = lines[i].split(".");
                     for (j = 0; j < octets.length; j++) {
-                        baIp.push(parseInt(octets[j], 10));
+                        baIp.push(Number.parseInt(octets[j], 10));
                     }
                     break;
                 case "Decimal":
@@ -124,7 +124,7 @@ class ChangeIPFormat extends Operation {
      * @returns {number[]}
      */
     fromNumber(value, radix) {
-        const decimal = parseInt(value, radix);
+        const decimal = Number.parseInt(value, radix);
         const baIp = [];
         baIp.push(decimal >> 24 & 255);
         baIp.push(decimal >> 16 & 255);
