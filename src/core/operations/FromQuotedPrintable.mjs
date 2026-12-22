@@ -54,7 +54,7 @@ class FromQuotedPrintable extends Operation {
         for (let i = 0, len = str.length; i < len; i++) {
             chr = str.charAt(i);
             if (chr === "=" && (hex = str.substr(i + 1, 2)) && /[\da-fA-F]{2}/.test(hex)) {
-                buffer[bufferPos++] = parseInt(hex, 16);
+                buffer[bufferPos++] = Number.parseInt(hex, 16);
                 i += 2;
                 continue;
             }
