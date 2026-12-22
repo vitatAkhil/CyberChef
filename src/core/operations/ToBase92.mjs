@@ -41,7 +41,7 @@ class ToBase92 extends Operation {
             }
             if (bitString.length < 13)
                 break;
-            const i = parseInt(bitString.slice(0, 13), 2);
+            const i = Number.parseInt(bitString.slice(0, 13), 2);
             res.push(base92Chr(Math.floor(i / 91)));
             res.push(base92Chr(i % 91));
             bitString = bitString.slice(13);
@@ -50,10 +50,10 @@ class ToBase92 extends Operation {
         if (bitString.length > 0) {
             if (bitString.length < 7) {
                 bitString = bitString.padEnd(6, "0");
-                res.push(base92Chr(parseInt(bitString, 2)));
+                res.push(base92Chr(Number.parseInt(bitString, 2)));
             } else {
                 bitString = bitString.padEnd(13, "0");
-                const i = parseInt(bitString.slice(0, 13), 2);
+                const i = Number.parseInt(bitString.slice(0, 13), 2);
                 res.push(base92Chr(Math.floor(i / 91)));
                 res.push(base92Chr(i % 91));
             }
