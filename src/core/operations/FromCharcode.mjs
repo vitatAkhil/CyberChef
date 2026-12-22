@@ -75,7 +75,7 @@ class FromCharcode extends Operation {
 
         let latin1 = "";
         for (i = 0; i < bites.length; i++) {
-            latin1 += Utils.chr(parseInt(bites[i], base));
+            latin1 += Utils.chr(Number.parseInt(bites[i], base));
         }
         return Utils.strToArrayBuffer(latin1);
     }
