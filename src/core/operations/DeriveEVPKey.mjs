@@ -140,7 +140,7 @@ CryptoJS.enc.Hex.parse = function (hexStr) {
     // Convert
     const words = [];
     for (let i = 0; i < hexStrLength; i += 2) {
-        words[i >>> 3] |= parseInt(hexStr.substr(i, 2), 16) << (24 - (i % 8) * 4);
+        words[i >>> 3] |= Number.parseInt(hexStr.substr(i, 2), 16) << (24 - (i % 8) * 4);
     }
 
     return new CryptoJS.lib.WordArray.init(words, hexStrLength / 2);
