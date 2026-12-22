@@ -69,7 +69,7 @@ class GeneratePGPKeyPair extends Operation {
         let userIdentifier = "";
 
         keyType = keyType.toLowerCase();
-        keySize = parseInt(keySize, 10);
+        keySize = Number.parseInt(keySize, 10);
 
         if (name) userIdentifier += name;
         if (email) userIdentifier += ` <${email}>`;
