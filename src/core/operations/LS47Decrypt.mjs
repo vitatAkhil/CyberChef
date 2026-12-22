@@ -44,7 +44,7 @@ class LS47Decrypt extends Operation {
      * @returns {string}
      */
     run(input, args) {
-        this.paddingSize = parseInt(args[1], 10);
+        this.paddingSize = Number.parseInt(args[1], 10);
 
         LS47.initTiles();
 
