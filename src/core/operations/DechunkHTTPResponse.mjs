@@ -43,7 +43,7 @@ class DechunkHTTPResponse extends Operation {
         let chunkSizeEnd = input.indexOf("\n") + 1;
         const lineEndings = input.charAt(chunkSizeEnd - 2) === "\r" ? "\r\n" : "\n";
         const lineEndingsLength = lineEndings.length;
-        let chunkSize = parseInt(input.slice(0, chunkSizeEnd), 16);
+        let chunkSize = Number.parseInt(input.slice(0, chunkSizeEnd), 16);
         while (!isNaN(chunkSize)) {
             if (chunkSize === 0) {
                 break;
@@ -51,7 +51,7 @@ class DechunkHTTPResponse extends Operation {
             chunks.push(input.slice(chunkSizeEnd, chunkSize + chunkSizeEnd));
             input = input.slice(chunkSizeEnd + chunkSize + lineEndingsLength);
             chunkSizeEnd = input.indexOf(lineEndings) + lineEndingsLength;
-            chunkSize = parseInt(input.slice(0, chunkSizeEnd), 16);
+            chunkSize = Number.parseInt(input.slice(0, chunkSizeEnd), 16);
         }
         return chunks.join("");
     }
