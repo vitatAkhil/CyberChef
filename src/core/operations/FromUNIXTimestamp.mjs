@@ -68,7 +68,7 @@ class FromUNIXTimestamp extends Operation {
         const units = args[0];
         let d;
 
-        input = parseFloat(input);
+        input = Number.parseFloat(input);
 
         if (units === "Seconds (s)") {
             d = moment.unix(input);
