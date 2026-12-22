@@ -138,7 +138,7 @@ class GenericCodeBeautify extends Operation {
         // Replace preserved tokens
         const ptokens = /###preservedToken(\d+)###/g;
         while ((m = ptokens.exec(code))) {
-            const ti = parseInt(m[1], 10);
+            const ti = Number.parseInt(m[1], 10);
             code = code.substring(0, m.index) + preservedTokens[ti] + code.substring(m.index + m[0].length);
             ptokens.lastIndex = m.index;
         }
