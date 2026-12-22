@@ -77,7 +77,7 @@ class ToBCD extends Operation {
         let nibbles = [];
 
         digits.forEach(d => {
-            const n = parseInt(d, 10);
+            const n = Number.parseInt(d, 10);
             nibbles.push(encoding[n]);
         });
 
