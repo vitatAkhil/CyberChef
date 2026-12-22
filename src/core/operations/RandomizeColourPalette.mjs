@@ -59,7 +59,7 @@ class RandomizeColourPalette extends Operation {
             rgbString = this.bitmap.data.slice(idx, idx + 3).join(".");
             rgbHash = runHash("md5", Utils.strToArrayBuffer(seed + rgbString));
             rgbHex = rgbHash.substr(0, 6) + "ff";
-            parsedImage.setPixelColor(parseInt(rgbHex, 16), x, y);
+            parsedImage.setPixelColor(Number.parseInt(rgbHex, 16), x, y);
         });
 
         const imageBuffer = await parsedImage.getBuffer(parsedImage.mime);
