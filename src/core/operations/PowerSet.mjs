@@ -71,7 +71,7 @@ class PowerSet extends Operation {
         const toBinary = (dec) => (dec >>> 0).toString(2);
         const result = new Set();
         // Get the decimal number to make a binary as long as the input
-        const maxBinaryValue = parseInt(Number(a.map(i => "1").reduce((p, c) => p + c)), 2);
+        const maxBinaryValue = Number.parseInt(Number(a.map(i => "1").reduce((p, c) => p + c)), 2);
         // Make an array of each binary number from 0 to maximum
         const binaries = [...Array(maxBinaryValue + 1).keys()]
             .map(toBinary)
