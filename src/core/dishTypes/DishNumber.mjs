@@ -26,7 +26,7 @@ class DishNumber extends DishType {
      */
     static fromArrayBuffer() {
         DishNumber.checkForValue(this.value);
-        this.value = this.value ? parseFloat(Utils.arrayBufferToStr(this.value)) : 0;
+        this.value = this.value ? Number.parseFloat(Utils.arrayBufferToStr(this.value)) : 0;
     }
 }
 
