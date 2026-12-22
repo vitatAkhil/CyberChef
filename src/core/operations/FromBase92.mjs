@@ -43,7 +43,7 @@ class FromBase92 extends Operation {
                 bitString += x.toString(2).padStart(6, "0");
             }
             while (bitString.length >= 8) {
-                res.push(parseInt(bitString.slice(0, 8), 2));
+                res.push(Number.parseInt(bitString.slice(0, 8), 2));
                 bitString = bitString.slice(8);
             }
         }
