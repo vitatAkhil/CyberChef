@@ -74,7 +74,7 @@ class GOSTHash extends Operation {
         if (versionNum === 1994) {
             algorithm.sBox = sBox;
         } else {
-            algorithm.length = parseInt(length, 10);
+            algorithm.length = Number.parseInt(length, 10);
         }
 
         try {
