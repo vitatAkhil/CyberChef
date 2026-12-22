@@ -30,7 +30,7 @@ class DishBigNumber extends DishType {
         try {
             this.value = new BigNumber(Utils.arrayBufferToStr(this.value));
         } catch (err) {
-            this.value = new BigNumber(NaN);
+            this.value = new BigNumber(Number.NaN);
         }
     }
 }
