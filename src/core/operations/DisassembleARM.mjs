@@ -94,7 +94,7 @@ class DisassembleARM extends Operation {
         // Convert hex string to byte array
         const bytes = [];
         for (let i = 0; i < hexInput.length; i += 2) {
-            bytes.push(parseInt(hexInput.substr(i, 2), 16));
+            bytes.push(Number.parseInt(hexInput.substr(i, 2), 16));
         }
 
         // Determine architecture constant
