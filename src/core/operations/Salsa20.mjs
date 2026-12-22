@@ -72,7 +72,7 @@ class Salsa20 extends Operation {
     run(input, args) {
         const key = Utils.convertToByteArray(args[0].string, args[0].option),
             nonceType = args[1].option,
-            rounds = parseInt(args[3], 10),
+            rounds = Number.parseInt(args[3], 10),
             inputType = args[4],
             outputType = args[5];
 
@@ -84,7 +84,7 @@ Salsa20 uses a key of 16 or 32 bytes (128 or 256 bits).`);
 
         let counter, nonce;
         if (nonceType === "Integer") {
-            nonce = Utils.intToByteArray(parseInt(args[1].string, 10), 8, "little");
+            nonce = Utils.intToByteArray(Number.parseInt(args[1].string, 10), 8, "little");
         } else {
             nonce = Utils.convertToByteArray(args[1].string, args[1].option);
             if (!(nonce.length === 8)) {
