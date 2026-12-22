@@ -75,7 +75,7 @@ class OpticalCharacterRecognition extends Operation {
                 corePath: `${assetDir}tesseract/tesseract-core.wasm.js`,
                 logger: progress => {
                     if (isWorkerEnvironment()) {
-                        self.sendStatusMessage(`Status: ${progress.status}${progress.status === "recognizing text" ? ` - ${(parseFloat(progress.progress)*100).toFixed(2)}%`: "" }`);
+                        self.sendStatusMessage(`Status: ${progress.status}${progress.status === "recognizing text" ? ` - ${(Number.parseFloat(progress.progress)*100).toFixed(2)}%`: "" }`);
                     }
                 }
             });
