@@ -79,7 +79,7 @@ class FromBCD extends Operation {
             case "Bytes":
                 input = input.replace(/\s/g, "");
                 for (let i = 0; i < input.length; i += 4) {
-                    nibbles.push(parseInt(input.substr(i, 4), 2));
+                    nibbles.push(Number.parseInt(input.substr(i, 4), 2));
                 }
                 break;
             case "Raw":
