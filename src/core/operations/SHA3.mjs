@@ -40,7 +40,7 @@ class SHA3 extends Operation {
      * @returns {string}
      */
     run(input, args) {
-        const size = parseInt(args[0], 10);
+        const size = Number.parseInt(args[0], 10);
         let algo;
 
         switch (size) {
