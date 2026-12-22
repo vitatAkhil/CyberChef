@@ -12,7 +12,7 @@ TestRegister.addApiTests([
             value: 0
         }];
 
-        operation.ingValues = [NaN];
+        operation.ingValues = [Number.NaN];
 
         assert.deepStrictEqual(operation.ingValues, [0]);
     }),
