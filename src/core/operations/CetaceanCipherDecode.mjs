@@ -55,7 +55,7 @@ class CetaceanCipherDecode extends Operation {
         }
 
         return byteArray.map(byte =>
-            String.fromCharCode(parseInt(byte, 2))
+            String.fromCharCode(Number.parseInt(byte, 2))
         ).join("");
     }
 }
