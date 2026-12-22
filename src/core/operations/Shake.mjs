@@ -45,7 +45,7 @@ class Shake extends Operation {
      * @returns {string}
      */
     run(input, args) {
-        const capacity = parseInt(args[0], 10),
+        const capacity = Number.parseInt(args[0], 10),
             size = args[1];
         let algo;
 
