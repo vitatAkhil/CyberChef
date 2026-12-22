@@ -73,7 +73,7 @@ export function fromBinary(data, delim="Space", byteLen=8) {
 
     const output = [];
     for (let i = 0; i < data.length; i += byteLen) {
-        output.push(parseInt(data.substr(i, byteLen), 2));
+        output.push(Number.parseInt(data.substr(i, byteLen), 2));
     }
     return output;
 }
