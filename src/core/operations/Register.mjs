@@ -86,7 +86,7 @@ class Register extends Operation {
         function replaceRegister(str) {
             // Replace references to registers ($Rn) with contents of registers
             return str.replace(/(\\*)\$R(\d{1,2})/g, (match, slashes, regNum) => {
-                const index = parseInt(regNum, 10) + 1;
+                const index = Number.parseInt(regNum, 10) + 1;
                 if (index <= state.numRegisters || index >= state.numRegisters + registers.length)
                     return match;
                 if (slashes.length % 2 !== 0) return match.slice(1); // Remove escape
