@@ -98,7 +98,7 @@ class PHPDeserialize extends Operation {
              * @returns {Array}
              */
             function handleArray() {
-                const items = parseInt(readUntil(":"), 10) * 2;
+                const items = Number.parseInt(readUntil(":"), 10) * 2;
                 expect("{");
                 const result = [];
                 let isKey = true;
@@ -135,7 +135,7 @@ class PHPDeserialize extends Operation {
                     expect(":");
                     const data = readUntil(";");
                     if (kind === "b") {
-                        return (parseInt(data, 10) !== 0);
+                        return (Number.parseInt(data, 10) !== 0);
                     }
                     return data;
                 }
