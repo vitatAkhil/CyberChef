@@ -231,7 +231,7 @@ class Utils {
                 case "5":
                 case "6":
                 case "7":
-                    return String.fromCharCode(parseInt(a, 8));
+                    return String.fromCharCode(Number.parseInt(a, 8));
                 case "a":
                     return String.fromCharCode(7);
                 case "b":
@@ -251,12 +251,12 @@ class Utils {
                 case "'":
                     return "'";
                 case "x":
-                    return String.fromCharCode(parseInt(a.substr(1), 16));
+                    return String.fromCharCode(Number.parseInt(a.substr(1), 16));
                 case "u":
                     if (a[1] === "{")
-                        return String.fromCodePoint(parseInt(a.slice(2, -1), 16));
+                        return String.fromCodePoint(Number.parseInt(a.slice(2, -1), 16));
                     else
-                        return String.fromCharCode(parseInt(a.substr(1), 16));
+                        return String.fromCharCode(Number.parseInt(a.substr(1), 16));
             }
         });
     }
