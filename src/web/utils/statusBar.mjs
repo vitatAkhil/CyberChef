@@ -113,7 +113,7 @@ class StatusBarPanel {
         // preventDefault is required to stop the URL being modified and popState being triggered
         e.preventDefault();
 
-        const chrEncVal = parseInt(e.target.getAttribute("data-val"), 10);
+        const chrEncVal = Number.parseInt(e.target.getAttribute("data-val"), 10);
 
         if (isNaN(chrEncVal)) return;
 
