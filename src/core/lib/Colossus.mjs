@@ -315,7 +315,7 @@ export class ColossusComputer {
                 const Qswitch = this.readBusSwitches(row.Qswitches);
                 // Match switches to bit pattern
                 for (let s=0;s<5;s++) {
-                    if (Qswitch[s] >= 0 && Qswitch[s] !== parseInt(this.Qbits[s], 10)) result = false;
+                    if (Qswitch[s] >= 0 && Qswitch[s] !== Number.parseInt(this.Qbits[s], 10)) result = false;
                 }
                 // Check for NOT switch
                 if (row.Negate) result = !result;
