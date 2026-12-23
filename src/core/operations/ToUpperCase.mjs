@@ -49,9 +49,9 @@ class ToUpperCase extends Operation {
         }
 
         const scopeRegex = {
-            "Word": /\b\w/gi,
-            "Sentence": /(?:\.|^)\s*\b\w/gi,
-            "Paragraph": /(?:\n|^)\s*\b\w/gi
+            "Word": /(\b\w)/gi,
+            "Sentence": /(?:\.|^)\s*(\b\w)/gi,
+            "Paragraph": /(?:\n|^)\s*(\b\w)/gi
         }[scope];
 
         if (scopeRegex === undefined) {
