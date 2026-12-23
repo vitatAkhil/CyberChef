@@ -69,7 +69,7 @@ class GenericCodeBeautify extends Operation {
         }
 
         // Remove regexes
-        const regexes = /\/[^\\/]*\/[gim]{0,3}/gi;
+        const regexes = /\/.*?[^\\]\/[gim]{0,3}/gi;
         while ((m = regexes.exec(code))) {
             code = preserveToken(code, m, t++);
             regexes.lastIndex = m.index;
