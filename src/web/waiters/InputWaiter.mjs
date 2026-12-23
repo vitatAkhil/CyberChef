@@ -1302,7 +1302,7 @@ class InputWaiter {
 
         const tabNum = mouseEvent.target.parentElement.getAttribute("inputNum");
         if (tabNum >= 0) {
-            this.changeTab(parseInt(tabNum, 10), this.app.options.syncTabs);
+            this.changeTab(Number.parseInt(tabNum, 10), this.app.options.syncTabs);
         }
     }
 
@@ -1494,7 +1494,7 @@ class InputWaiter {
         }
         const tabNum = mouseEvent.target.closest("button").parentElement.getAttribute("inputNum");
         if (tabNum) {
-            this.removeInput(parseInt(tabNum, 10));
+            this.removeInput(Number.parseInt(tabNum, 10));
         }
     }
 
@@ -1593,7 +1593,7 @@ class InputWaiter {
         let tabNum = window.prompt(`Enter tab number (${inputNums.min} - ${inputNums.max}):`, this.manager.tabs.getActiveTab("input").toString());
 
         if (tabNum === null) return;
-        tabNum = parseInt(tabNum, 10);
+        tabNum = Number.parseInt(tabNum, 10);
 
         this.changeTab(tabNum, this.app.options.syncTabs);
     }
@@ -1616,7 +1616,7 @@ class InputWaiter {
 
         const filter = document.getElementById("input-filter").value;
         const filterType = document.getElementById("input-filter-button").innerText;
-        const numResults = parseInt(document.getElementById("input-num-results").value, 10);
+        const numResults = Number.parseInt(document.getElementById("input-num-results").value, 10);
 
         this.inputWorker.postMessage({
             action: "filterTabs",
@@ -1671,7 +1671,7 @@ class InputWaiter {
      */
     filterItemClick(e) {
         if (!e.target) return;
-        const inputNum = parseInt(e.target.getAttribute("inputNum"), 10);
+        const inputNum = Number.parseInt(e.target.getAttribute("inputNum"), 10);
         if (inputNum <= 0) return;
 
         $("#input-tab-modal").modal("hide");
