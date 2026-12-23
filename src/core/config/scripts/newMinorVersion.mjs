@@ -37,8 +37,8 @@ async function main() {
         /## Details\s+### \[(\d+)\.(\d+)\.(\d+)\]/,
     );
     const newVersion = [
-        parseInt(lastVersion[1], 10),
-        parseInt(lastVersion[2], 10) + 1,
+        Number.parseInt(lastVersion[1], 10),
+        Number.parseInt(lastVersion[2], 10) + 1,
         0,
     ];
 
