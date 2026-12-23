@@ -97,7 +97,7 @@ class OptionsWaiter {
     numberChange(e) {
         const el = e.target;
         const option = el.getAttribute("option");
-        const val = parseInt(el.value, 10);
+        const val = Number.parseInt(el.value, 10);
 
         this.updateOption(option, val);
     }
