@@ -414,7 +414,7 @@ function decodeCommFrame(data) {
 /** Normalizes TLEN to integer milliseconds. */
 function normalizeTlen(s) {
     if (!s) return null;
-    if (/^\s*\d+\s*$/.test(s)) return parseInt(s.trim(), 10);
+    if (/^\s*\d+\s*$/.test(s)) return Number.parseInt(s.trim(), 10);
     const f = Number(s);
     if (Number.isFinite(f) && f > 0 && f < 100000) return Math.round(f * 1000);
     return null;
