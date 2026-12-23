@@ -65,12 +65,12 @@ class ToBase58 extends Operation {
             for (let i = 0; i < result.length; i++) {
                 carry += result[i] << 8;
                 result[i] = carry % 58;
-                carry = (carry / 58) | 0;
+                carry = Math.trunc(carry / 58);
             }
 
             while (carry > 0) {
                 result.push(carry % 58);
-                carry = (carry / 58) | 0;
+                carry = Math.trunc(carry / 58);
             }
         });
 
