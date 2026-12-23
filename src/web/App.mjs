@@ -518,12 +518,12 @@ class App {
         // Input Character Encoding
         // Must be set before the input is loaded
         if (this.uriParams.ienc) {
-            this.manager.input.chrEncChange(parseInt(this.uriParams.ienc, 10), true, true);
+            this.manager.input.chrEncChange(Number.parseInt(this.uriParams.ienc, 10), true, true);
         }
 
         // Output Character Encoding
         if (this.uriParams.oenc) {
-            this.manager.output.chrEncChange(parseInt(this.uriParams.oenc, 10), true);
+            this.manager.output.chrEncChange(Number.parseInt(this.uriParams.oenc, 10), true);
         }
 
         // Input EOL sequence
@@ -659,7 +659,7 @@ class App {
 
         // Calculate previous version to compare to
         const prev = PKG_VERSION.split(".").map(n => {
-            return parseInt(n, 10);
+            return Number.parseInt(n, 10);
         });
         if (prev[2] > 0) prev[2]--;
         else if (prev[1] > 0) prev[1]--;
