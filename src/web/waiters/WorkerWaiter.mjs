@@ -466,7 +466,7 @@ class WorkerWaiter {
         if (!this.chefWorkers[workerIdx]) return;
         this.chefWorkers[workerIdx].active = true;
         const nextInput = this.inputs.splice(0, 1)[0];
-        if (typeof nextInput.inputNum === "string") nextInput.inputNum = parseInt(nextInput.inputNum, 10);
+        if (typeof nextInput.inputNum === "string") nextInput.inputNum = Number.parseInt(nextInput.inputNum, 10);
 
         log.debug(`Baking input ${nextInput.inputNum}.`);
         this.manager.output.updateOutputMessage(`Baking input ${nextInput.inputNum}...`, nextInput.inputNum, false);
