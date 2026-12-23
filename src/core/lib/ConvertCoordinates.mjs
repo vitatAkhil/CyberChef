@@ -348,7 +348,7 @@ function splitInput (input) {
         item = item.replace(/[^0-9.-]/g, "");
         if (item.length > 0) {
             // Turn the item into a float
-            split.push(parseFloat(item));
+            split.push(Number.parseFloat(item));
         }
     });
     return split;
@@ -513,12 +513,12 @@ export function findDirs(input, delim) {
     }
 
     if (lat) {
-        lat = parseFloat(lat);
+        lat = Number.parseFloat(lat);
         latDir = lat < 0 ? "S" : "N";
     }
 
     if (long) {
-        long = parseFloat(long);
+        long = Number.parseFloat(long);
         longDir = long < 0 ? "W" : "E";
     }
 
