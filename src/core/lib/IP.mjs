@@ -22,7 +22,7 @@ import OperationError from "../errors/OperationError.mjs";
  */
 export function ipv4CidrRange(cidr, includeNetworkInfo, enumerateAddresses, allowLargeList) {
     const network = strToIpv4(cidr[1]),
-        cidrRange = parseInt(cidr[2], 10);
+        cidrRange = Number.parseInt(cidr[2], 10);
     let output = "";
 
     if (cidrRange < 0 || cidrRange > 31) {
@@ -61,7 +61,7 @@ export function ipv4CidrRange(cidr, includeNetworkInfo, enumerateAddresses, allo
 export function ipv6CidrRange(cidr, includeNetworkInfo) {
     let output = "";
     const network = strToIpv6(cidr[1]),
-        cidrRange = parseInt(cidr[cidr.length-1], 10);
+        cidrRange = Number.parseInt(cidr[cidr.length-1], 10);
 
     if (cidrRange < 0 || cidrRange > 127) {
         throw new OperationError("IPv6 CIDR must be less than 128");
@@ -93,7 +93,7 @@ export function ipv6CidrRange(cidr, includeNetworkInfo) {
         output += "CIDR: " + cidrRange + "\n";
         output += "Mask: " + ipv6ToStr(mask) + "\n";
         output += "Range: " + ipv6ToStr(ip1) + " - " + ipv6ToStr(ip2) + "\n";
-        output += "Total addresses in range: " + (parseInt(total.join(""), 2) + 1) + "\n\n";
+        output += "Total addresses in range: " + (Number.parseInt(total.join(""), 2) + 1) + "\n\n";
     }
 
     return output;
@@ -183,7 +183,7 @@ export function ipv6HyphenatedRange(range, includeNetworkInfo) {
     if (includeNetworkInfo) {
         output += "Range: " + ipv6ToStr(ip1) + " - " + ipv6ToStr(ip2) + "\n";
         output += "Shorthand range: " + ipv6ToStr(ip1, true) + " - " + ipv6ToStr(ip2, true) + "\n";
-        output += "Total addresses in range: " + (parseInt(total.join(""), 2) + 1) + "\n\n";
+        output += "Total addresses in range: " + (Number.parseInt(total.join(""), 2) + 1) + "\n\n";
     }
 
     return output;
@@ -209,7 +209,7 @@ export function ipv4ListedRange(match, includeNetworkInfo, enumerateAddresses, a
     });
     for (let i = 0; i < ipv4CidrList.length; i++) {
         const network = strToIpv4(ipv4CidrList[i].split("/")[0]);
-        const cidrRange = parseInt(ipv4CidrList[i].split("/")[1], 10);
+        const cidrRange = Number.parseInt(ipv4CidrList[i].split("/")[1], 10);
         if (cidrRange < 0 || cidrRange > 31) {
             throw new OperationError("IPv4 CIDR must be less than 32");
         }
@@ -251,7 +251,7 @@ export function ipv6ListedRange(match, includeNetworkInfo) {
     for (let i = 0; i < ipv6CidrList.length; i++) {
 
         const network = strToIpv6(ipv6CidrList[i].split("/")[0]);
-        const cidrRange = parseInt(ipv6CidrList[i].split("/")[1], 10);
+        const cidrRange = Number.parseInt(ipv6CidrList[i].split("/")[1], 10);
 
         if (cidrRange < 0 || cidrRange > 127) {
             throw new OperationError("IPv6 CIDR must be less than 128");
@@ -307,7 +307,7 @@ export function strToIpv4(ipStr) {
 
         const numBlocks = [];
         for (let i = 0; i < 4; i++) {
-            numBlocks[i] = parseInt(blocks[i], 10);
+            numBlocks[i] = Number.parseInt(blocks[i], 10);
             if (numBlocks[i] < 0 || numBlocks[i] > 255)
                 throw new OperationError("Block out of range.");
         }
@@ -370,7 +370,7 @@ export function strToIpv6(ipStr) {
             throw new OperationError("Badly formatted IPv6 address.");
         const numBlocks = [];
         for (let i = 0; i < blocks.length; i++) {
-            numBlocks[i] = parseInt(blocks[i], 16);
+            numBlocks[i] = Number.parseInt(blocks[i], 16);
             if (numBlocks[i] < 0 || numBlocks[i] > 65535)
                 throw new OperationError("Block out of range.");
         }
