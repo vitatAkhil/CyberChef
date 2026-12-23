@@ -74,14 +74,14 @@ class ParseUNIXFilePermissions extends Operation {
             octal = input.match(/\s*([0-7]{1,4})\s*/i)[1];
 
             if (octal.length === 4) {
-                d = parseInt(octal[0], 8);
-                u = parseInt(octal[1], 8);
-                g = parseInt(octal[2], 8);
-                o = parseInt(octal[3], 8);
+                d = Number.parseInt(octal[0], 8);
+                u = Number.parseInt(octal[1], 8);
+                g = Number.parseInt(octal[2], 8);
+                o = Number.parseInt(octal[3], 8);
             } else {
-                if (octal.length > 0) u = parseInt(octal[0], 8);
-                if (octal.length > 1) g = parseInt(octal[1], 8);
-                if (octal.length > 2) o = parseInt(octal[2], 8);
+                if (octal.length > 0) u = Number.parseInt(octal[0], 8);
+                if (octal.length > 1) g = Number.parseInt(octal[1], 8);
+                if (octal.length > 2) o = Number.parseInt(octal[2], 8);
             }
 
             perms.su = d >> 2 & 0x1;
