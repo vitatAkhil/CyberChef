@@ -676,7 +676,7 @@ class OutputWaiter {
      * @param {number} inputNum
      */
     async set(inputNum) {
-        inputNum = parseInt(inputNum, 10);
+        inputNum = Number.parseInt(inputNum, 10);
         if (inputNum !== this.manager.tabs.getActiveTab("output") ||
             !this.outputExists(inputNum)) return;
         this.toggleLoader(true);
@@ -1115,7 +1115,7 @@ class OutputWaiter {
 
         const tabNum = mouseEvent.target.parentElement.getAttribute("inputNum");
         if (tabNum) {
-            this.changeTab(parseInt(tabNum, 10), this.app.options.syncTabs);
+            this.changeTab(Number.parseInt(tabNum, 10), this.app.options.syncTabs);
         }
     }
 
@@ -1203,7 +1203,7 @@ class OutputWaiter {
 
         let tabNum = window.prompt(`Enter tab number (${min} - ${max}):`, this.manager.tabs.getActiveTab("output").toString());
         if (tabNum === null) return;
-        tabNum = parseInt(tabNum, 10);
+        tabNum = Number.parseInt(tabNum, 10);
 
         if (this.outputExists(tabNum)) {
             this.changeTab(tabNum, this.app.options.syncTabs);
@@ -1279,7 +1279,7 @@ class OutputWaiter {
         if (inputNums.length === 0) return -1;
         let num = Math.min(...inputNums);
         for (let i = 0; i < inputNums.length; i++) {
-            const iNum = parseInt(inputNums[i], 10);
+            const iNum = Number.parseInt(inputNums[i], 10);
             if (iNum < inputNum) {
                 if (iNum > num) {
                     num = iNum;
@@ -1300,7 +1300,7 @@ class OutputWaiter {
         if (inputNums.length === 0) return -1;
         let num = Math.max(...inputNums);
         for (let i = 0; i < inputNums.length; i++) {
-            const iNum = parseInt(inputNums[i], 10);
+            const iNum = Number.parseInt(inputNums[i], 10);
             if (iNum > inputNum) {
                 if (iNum < num) {
                     num = iNum;
@@ -1572,7 +1572,7 @@ class OutputWaiter {
             showErrored = document.getElementById("output-show-errored").checked,
             contentFilter = document.getElementById("output-content-filter").value,
             resultsList = document.getElementById("output-search-results"),
-            numResults = parseInt(document.getElementById("output-num-results").value, 10),
+            numResults = Number.parseInt(document.getElementById("output-num-results").value, 10),
             inputNums = Object.keys(this.outputs),
             results = [];
 
@@ -1666,7 +1666,7 @@ class OutputWaiter {
      */
     filterItemClick(e) {
         if (!e.target) return;
-        const inputNum = parseInt(e.target.getAttribute("inputNum"), 10);
+        const inputNum = Number.parseInt(e.target.getAttribute("inputNum"), 10);
         if (inputNum <= 0) return;
 
         $("#output-tab-modal").modal("hide");
