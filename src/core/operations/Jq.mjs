@@ -6,7 +6,7 @@
 
 import Operation from "../Operation.mjs";
 import OperationError from "../errors/OperationError.mjs";
-import jqInit from "jq-web";
+import jq from "jq-web";
 
 /**
  * jq operation
@@ -44,13 +44,12 @@ class Jq extends Operation {
      * @param {Object[]} args
      * @returns {string}
      */
-    async run(input, args) {
+    run(input, args) {
         const [query, raw] = args;
         let result;
 
         try {
-            const jq = await jqInit;
-            result = await jq.json(input, query);
+            result = jq.json(input, query);
         } catch (err) {
             throw new OperationError(`Invalid jq expression: ${err.message}`);
         }

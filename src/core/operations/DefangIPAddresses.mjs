@@ -62,7 +62,7 @@ export default DefangIPAddresses;
 /**
  * IPV4 regular expression
  */
-const IPV4_REGEX = new RegExp("^(?:\\d{1,3}\\.){3}\\d{1,3}(?:\\/\\d{1,2})?$", "g");
+const IPV4_REGEX = new RegExp("(?:(?:\\d|[01]?\\d\\d|2[0-4]\\d|25[0-5])\\.){3}(?:25[0-5]|2[0-4]\\d|[01]?\\d\\d|\\d)(?:\\/\\d{1,2})?", "g");
 
 
 /**
