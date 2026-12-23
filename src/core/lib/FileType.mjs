@@ -49,7 +49,7 @@ function signatureMatches(sig, buf, offset=0) {
  */
 function bytesMatch(sig, buf, offset=0) {
     for (const sigoffset in sig) {
-        const pos = parseInt(sigoffset, 10) + offset;
+        const pos = Number.parseInt(sigoffset, 10) + offset;
         switch (typeof sig[sigoffset]) {
             case "number": // Static check
                 if (buf[pos] !== sig[sigoffset])
@@ -182,7 +182,7 @@ export function scanForFileTypes(buf, categories=Object.keys(FILE_SIGNATURES)) {
  */
 function locatePotentialSig(buf, sig, offset) {
     // Find values for first key and value in sig
-    const k = parseInt(Object.keys(sig)[0], 10);
+    const k = Number.parseInt(Object.keys(sig)[0], 10);
     const v = Object.values(sig)[0];
     switch (typeof v) {
         case "number":
