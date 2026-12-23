@@ -43,7 +43,7 @@ class TabWaiter {
         if (activeTabs.length > 0) {
             if (!activeTabs.item(0).hasAttribute("inputNum")) return -1;
             const tabNum = activeTabs.item(0).getAttribute("inputNum");
-            return parseInt(tabNum, 10);
+            return Number.parseInt(tabNum, 10);
         }
         return -1;
     }
@@ -58,7 +58,7 @@ class TabWaiter {
     getTabItem(inputNum, io) {
         const tabs = document.getElementById(`${io}-tabs`).children;
         for (let i = 0; i < tabs.length; i++) {
-            if (parseInt(tabs.item(i).getAttribute("inputNum"), 10) === inputNum) {
+            if (Number.parseInt(tabs.item(i).getAttribute("inputNum"), 10) === inputNum) {
                 return tabs.item(i);
             }
         }
@@ -76,7 +76,7 @@ class TabWaiter {
             tabs = document.getElementById(`${io}-tabs`).children;
 
         for (let i = 0; i < tabs.length; i++) {
-            nums.push(parseInt(tabs.item(i).getAttribute("inputNum"), 10));
+            nums.push(Number.parseInt(tabs.item(i).getAttribute("inputNum"), 10));
         }
 
         return nums;
@@ -194,7 +194,7 @@ class TabWaiter {
 
         let found = false;
         for (let i = 0; i < tabsList.children.length; i++) {
-            const tabNum = parseInt(tabsList.children.item(i).getAttribute("inputNum"), 10);
+            const tabNum = Number.parseInt(tabsList.children.item(i).getAttribute("inputNum"), 10);
             if (tabNum === inputNum) {
                 tabsList.children.item(i).classList.add(`active-${io}-tab`);
                 found = true;
