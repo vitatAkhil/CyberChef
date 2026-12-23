@@ -80,7 +80,8 @@ class ToHex extends Operation {
 
         const countLF = function(p) {
             // Count the number of LFs from 0 upto p
-            return (p / lineSize | 0) - (p >= lineSize && p % lineSize === 0);
+            if (!lineSize) return 0; // no lines, so no LFs
+            return Math.trunc(p / lineSize) - (p >= lineSize && p % lineSize === 0);
         };
 
         pos[0].start = pos[0].start * (2 + len) + countLF(pos[0].start);
@@ -119,8 +120,9 @@ class ToHex extends Operation {
 
         const countLF = function(p) {
             // Count the number of LFs from 0 up to p
+            if (!lineSize) return 0; // no lines, so no LFs
             const lineLength = width * lineSize;
-            return (p / lineLength | 0) - (p >= lineLength && p % lineLength === 0);
+            return Math.trunc(p / lineLength) - (p >= lineLength && p % lineLength === 0);
         };
 
         pos[0].start = pos[0].start === 0 ? 0 : Math.round((pos[0].start - countLF(pos[0].start)) / width);
