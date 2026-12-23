@@ -743,11 +743,7 @@ self.loadFiles = function(filesData) {
 self.addInput = function(
     changeTab = false,
     type,
-    fileData = {
-        name: "unknown",
-        size: 0,
-        type: "unknown"
-    },
+    fileData,
     inputNum = self.currentInputNum++
 ) {
     self.numInputs++;
@@ -770,6 +766,14 @@ self.addInput = function(
             break;
         case "file":
             newInputObj.type = "file";
+            // Handle default fileData if not provided
+            if (!fileData) {
+                fileData = {
+                    name: "unknown",
+                    size: 0,
+                    type: "unknown"
+                };
+            }
             newInputObj.file = {
                 name: fileData.name,
                 size: fileData.size,
