@@ -208,7 +208,7 @@ class ToQuotedPrintable extends Operation {
 
                     // ensure that utf-8 sequences are not split
                     while (line.length > 3 && line.length < len - pos && !line.match(/^(?:=[\da-f]{2}){1,4}$/i) && (match = line.match(/=[\da-f]{2}$/ig))) {
-                        code = parseInt(match[0].substr(1, 2), 16);
+                        code = Number.parseInt(match[0].substr(1, 2), 16);
                         if (code < 128) {
                             break;
                         }
