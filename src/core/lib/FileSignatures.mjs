@@ -3014,7 +3014,7 @@ export function extractTAR(bytes, offset) {
         });
 
         // Round number up from octet to nearest 512.
-        fsize = (Math.ceil(parseInt(fsize, 8) / 512) * 512);
+        fsize = (Math.ceil(Number.parseInt(fsize, 8) / 512) * 512);
 
         // Move forwards to the end of that file.
         stream.moveForwardsBy(fsize + 0x179);
@@ -3744,7 +3744,7 @@ export function extractDEB(bytes, offset) {
         for (const elem of stream.getBytes(10)) {
             fsize += String.fromCharCode(elem);
         }
-        fsize = parseInt(fsize.trim(), 10);
+        fsize = Number.parseInt(fsize.trim(), 10);
 
         // Move past `\n
         stream.moveForwardsBy(2);
