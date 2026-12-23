@@ -110,7 +110,7 @@ function encryptUint32Array(v, k) {
     let y, z, sum, e, p, q;
     z = v[n];
     sum = 0;
-    for (q = Math.floor(6 + 52 / length) | 0; q > 0; --q) {
+    for (q = Math.trunc(6 + 52 / length); q > 0; --q) {
         sum = int32(sum + DELTA);
         e = sum >>> 2 & 3;
         for (p = 0; p < n; ++p) {
