@@ -419,7 +419,7 @@ class Colossus extends Operation {
             totalMotor: args[40]
         };
 
-        const settotal = parseInt(args[42], 10);
+        const settotal = Number.parseInt(args[42], 10);
         if (settotal < 0 || settotal > 9999)
             throw new OperationError("Set Total must be between 0000 and 9999");
 
