@@ -178,7 +178,7 @@ self.autoBake = function(inputNum, progress, step=false) {
         self.postMessage({
             action: "bakeInputs",
             data: {
-                nums: [parseInt(inputNum, 10)],
+                nums: [Number.parseInt(inputNum, 10)],
                 step: step,
                 progress: progress
             }
@@ -195,7 +195,7 @@ self.bakeAllInputs = function() {
 
     const nums = inputNums
         .filter(n => self.inputs[n].status === "loaded")
-        .map(n => parseInt(n, 10));
+        .map(n => Number.parseInt(n, 10));
 
     self.postMessage({
         action: "bakeInputs",
@@ -302,7 +302,7 @@ self.getInputProgress = function(inputNum) {
  */
 self.getLargestInputNum = function(inputNums) {
     return inputNums.reduce((acc, val) => {
-        val = parseInt(val, 10);
+        val = Number.parseInt(val, 10);
         return val > acc ? val : acc;
     }, -1);
 };
@@ -315,7 +315,7 @@ self.getLargestInputNum = function(inputNums) {
  */
 self.getSmallestInputNum = function(inputNums) {
     const min = inputNums.reduce((acc, val) => {
-        val = parseInt(val, 10);
+        val = Number.parseInt(val, 10);
         return val < acc ? val : acc;
     }, Number.MAX_SAFE_INTEGER);
 
@@ -336,7 +336,7 @@ self.getPreviousInputNum = function(inputNum) {
     if (inputNums.length === 0) return -1;
 
     return inputNums.reduce((acc, val) => {
-        val = parseInt(val, 10);
+        val = Number.parseInt(val, 10);
         return (val < inputNum && val > acc) ? val : acc;
     }, self.getSmallestInputNum(inputNums));
 };
@@ -351,7 +351,7 @@ self.getNextInputNum = function(inputNum) {
     const inputNums = Object.keys(self.inputs);
 
     return inputNums.reduce((acc, val) => {
-        val = parseInt(val, 10);
+        val = Number.parseInt(val, 10);
         return (val > inputNum && val < acc) ? val : acc;
     }, self.getLargestInputNum(inputNums));
 };
@@ -511,7 +511,7 @@ self.updateInputProgress = function(inputData) {
  * @param {string} [inputData.stringSample] - A sample of the value as a string (truncated to 4096 chars)
  */
 self.updateInputValue = function(inputData) {
-    const inputNum = parseInt(inputData.inputNum, 10);
+    const inputNum = Number.parseInt(inputData.inputNum, 10);
     if (inputNum < 1) return;
 
     if (!Object.prototype.hasOwnProperty.call(self.inputs, inputNum))
